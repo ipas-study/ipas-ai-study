@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- iPAS 學習副本地圖 v4.7 (2026-11-01) — CSP script-src 從整個 cdn.jsdelivr.net 縮小到 canvas-confetti@1.6.0 路徑（SRI 不變，隨主站 v8.2 同步）；上一版 v4.6 (2026-09-17) 內容：資安強化：canvas-confetti 加上 SRI 完整性雜湊、加上 CSP 內容安全政策 meta 標籤（隨主站 v7.1 同步）；上一版 v4.5 (2026-09-16) 內容：隨主站 v7.0 同步，初級科一/科二考古題題數更新為215題（含115年第三次新增100題），無新增關卡 -->
+<!-- iPAS 學習副本地圖 v4.8 (2026-12-07) — 隨主站 v9.0 同步，考古題題數說明更新：初級科一/科二各 265 題（含115年第四次）、中級各科 150 題（含115年第二次），無新增關卡；上一版 v4.7 (2026-11-01) 內容：CSP script-src 從整個 cdn.jsdelivr.net 縮小到 canvas-confetti@1.6.0 路徑（SRI 不變，隨主站 v8.2 同步）；上一版 v4.6 (2026-09-17) 內容：資安強化：canvas-confetti 加上 SRI 完整性雜湊、加上 CSP 內容安全政策 meta 標籤（隨主站 v7.1 同步）；上一版 v4.5 (2026-09-16) 內容：隨主站 v7.0 同步，初級科一/科二考古題題數更新為215題（含115年第三次新增100題），無新增關卡 -->
 <html lang="zh-TW">
 <head>
 <meta charset="UTF-8">
@@ -540,17 +540,17 @@ const GUIDE_WORLDS=[
 
 /* ═══ 考古題資料 ═══ */
 const QUIZ_CHU=[
-  {num:'Q01',cls:'w1',sec:'初級科一',title:'AI基礎概論 考古題',desc:'人工智慧概念・資料處理・機器學習・生成式AI（215題，含115年第三次）',hint:'進入後請選擇「初級科目一」全科刷題',url:'index.html?go=quiz'},
-  {num:'Q02',cls:'w1',sec:'初級科二',title:'生成式AI應用 考古題',desc:'No code/Low code・AI應用領域・導入評估（215題，含115年第三次）',hint:'進入後請選擇「初級科目二」全科刷題',url:'index.html?go=quiz'},
+  {num:'Q01',cls:'w1',sec:'初級科一',title:'AI基礎概論 考古題',desc:'人工智慧概念・資料處理・機器學習・生成式AI（265題，含115年第四次）',hint:'進入後請選擇「初級科目一」全科刷題',url:'index.html?go=quiz'},
+  {num:'Q02',cls:'w1',sec:'初級科二',title:'生成式AI應用 考古題',desc:'No code/Low code・AI應用領域・導入評估（265題，含115年第四次）',hint:'進入後請選擇「初級科目二」全科刷題',url:'index.html?go=quiz'},
   {num:'Q03',cls:'w2',sec:'初級全科',title:'初級模擬考 綜合衝刺',desc:'混合初級科一+科二，模擬正式考試節奏',hint:'進入後選擇「初級全科」，計時完成',url:'index.html?go=mock'},
 ];
 const QUIZ_CHU_WRONG=[
   {num:'Q08',cls:'w6',sec:'🔴 初級錯題煉獄',title:'初級錯題 全面強攻',desc:'把初級答錯的題目全部重做，針對弱點強攻直到歸零',hint:'進入考古題後點選「❌ 錯題」→ 篩選初級科目',url:'index.html?go=quiz'},
 ];
 const QUIZ_MID=[
-  {num:'Q04',cls:'w3',sec:'中級科一',title:'AI技術應用 考古題',desc:'NLP・電腦視覺・生成式AI・多模態・AI導入（約80題）',hint:'進入後請選擇「中級科目一」',url:'index.html?go=quiz'},
-  {num:'Q05',cls:'w4',sec:'中級科二',title:'大數據分析 考古題',desc:'統計・數據處理・視覺化・機器學習應用（約80題）',hint:'進入後請選擇「中級科目二」',url:'index.html?go=quiz'},
-  {num:'Q06',cls:'w5',sec:'中級科三',title:'機器學習技術 考古題',desc:'ML基礎・演算法・深度學習・模型訓練與評估（約80題）',hint:'進入後請選擇「中級科目三」',url:'index.html?go=quiz'},
+  {num:'Q04',cls:'w3',sec:'中級科一',title:'AI技術應用 考古題',desc:'NLP・電腦視覺・生成式AI・多模態・AI導入（150題，含115年第二次）',hint:'進入後請選擇「中級科目一」',url:'index.html?go=quiz'},
+  {num:'Q05',cls:'w4',sec:'中級科二',title:'大數據分析 考古題',desc:'統計・數據處理・視覺化・機器學習應用（150題，含115年第二次）',hint:'進入後請選擇「中級科目二」',url:'index.html?go=quiz'},
+  {num:'Q06',cls:'w5',sec:'中級科三',title:'機器學習技術 考古題',desc:'ML基礎・演算法・深度學習・模型訓練與評估（150題，含115年第二次）',hint:'進入後請選擇「中級科目三」',url:'index.html?go=quiz'},
   {num:'Q07',cls:'w4',sec:'中級全科',title:'中級模擬考 綜合衝刺',desc:'混合中級三科，全力衝刺最終大考！',hint:'進入後選擇「中級全科」，計時完成',url:'index.html?go=mock'},
 ];
 const QUIZ_MID_WRONG=[

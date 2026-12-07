@@ -2,8 +2,12 @@
 <!-- ============================================================
      AI 應用規劃師（初級）學習網站
      製作者：Justin-阿輝 © 2026
-     版本 v9.0　|　日期 2026-12-07
+     版本 v9.1　|　日期 2026-12-08
      版本紀錄：
+       v9.1 (2026-12-08) AI 導師解析的程式碼改成程式字體顯示：`行內程式碼` 改成灰底等寬字（59 題原本直接露出反引號），
+                         ``` 包起來的多行程式碼改成可橫向捲動的程式碼區塊（829 題）；
+                         錯誤選項表的內文有 |Z|、P(B|A) 這類符號時不再被切成多欄（350、428、518、531 題）；
+                         只改 tutorMdToHtml 與兩個 CSS class，題庫與解析內容不變。
        v9.0 (2026-12-07) 考古題庫擴充：新增 115年第二次中級 150 題（三科各 50 題，id 731-880）與 115年第四次初級 100 題
                          （兩科各 50 題，id 881-980），題庫 730 → 980 題（官方 950＋自編 30）；每題含官方答案、AI 導師四層解析
                          （主解析／🧒小學生版／🔄換個比方／🏢實際案例）與能力指標代碼（11506 版，代碼與網站既有 50 碼相同）；
@@ -458,6 +462,8 @@ details[open] .arena-sum{border-bottom:1px solid var(--line);background:linear-g
 .tutor-modal-body ul{margin:0 0 12px;padding-left:20px}
 .tutor-modal-body li{margin-bottom:6px}
 .tutor-table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:13px}
+.tutor-code{font-family:Consolas,'Courier New',monospace;font-size:.92em;background:var(--surface2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;word-break:break-word}
+.tutor-pre{margin:0 0 12px;padding:10px 12px;background:var(--surface2);border:1px solid var(--line);border-radius:8px;overflow-x:auto;font-family:Consolas,'Courier New',monospace;font-size:12.5px;line-height:1.6;white-space:pre}
 .tutor-table th,.tutor-table td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
 .tutor-table th{background:var(--surface2);font-weight:700}
 .tutor-modal-loading{color:var(--muted);font-size:13px;padding:20px 0;text-align:center}
@@ -2730,7 +2736,7 @@ function renderTools(){
 }
 renderTools();
 
-$('#build-stamp').textContent='　·　版本 v9.0（2026-12-07）';
+$('#build-stamp').textContent='　·　版本 v9.1（2026-12-08）';
 /* ---- 瀏覽人數統計（免註冊計數服務；失敗則不顯示）---- */
 (function(){
   var el=document.getElementById('visit-counter');
@@ -2909,7 +2915,14 @@ function ensureAiTutorData(cb){
 }
 function tutorMdToHtml(md){
   var esc=md.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  function inline(s){return s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');}
+  function inline(s){
+    /* v9.1：`程式碼` 顯示成程式字體；先收起來，避免裡面的 ** 被當成粗體 */
+    var codes=[];
+    s=s.replace(/`([^`]+)`/g,function(m,c){codes.push(c);return'\u0000'+(codes.length-1)+'\u0000';});
+    s=s.replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>');
+    return s.replace(/\u0000(\d+)\u0000/g,function(m,n){return'<code class="tutor-code">'+codes[+n]+'</code>';});
+  }
+  var isFence=function(l){return/^\s*```/.test(l);};
   var isTableRow=function(l){return/^\s*\|.*\|\s*$/.test(l);};
   var isSepRow=function(l){return/^\s*\|(?:[\s:-]+\|)+\s*$/.test(l);};
   var isListItem=function(l){return/^\s*-\s+/.test(l);};
@@ -2921,13 +2934,27 @@ function tutorMdToHtml(md){
   while(i<lines.length){
     var line=lines[i];
     if(!line.trim()){flushText();i++;continue;}
+    if(isFence(line)){
+      /* v9.1：``` 包起來的多行程式碼 → 程式碼區塊 */
+      flushText();
+      var code=[];i++;
+      while(i<lines.length&&!isFence(lines[i])){code.push(lines[i]);i++;}
+      i++;
+      out.push('<pre class="tutor-pre"><code>'+code.join('\n')+'</code></pre>');
+      continue;
+    }
     if(isTableRow(line)){
       flushText();
       var tbl=[];
       while(i<lines.length&&isTableRow(lines[i])){tbl.push(lines[i]);i++;}
       var rows=tbl.filter(function(l){return!isSepRow(l);}).map(function(l){
-        return l.trim().replace(/^\||\|$/g,'').split('|').map(function(c){return c.trim();});
+        /* v9.1：內文的 \| 與 |Z|、P(B|A) 這類符號不切欄；多出來的欄併回最後一欄 */
+        return l.trim().replace(/^\||\|$/g,'').replace(/\\\|/g,'\u0001').split('|').map(function(c){return c.trim().replace(/\u0001/g,'|');});
       });
+      if(rows.length){
+        var nc=rows[0].length;
+        rows=rows.map(function(r){return r.length>nc?r.slice(0,nc-1).concat([r.slice(nc-1).join('|')]):r;});
+      }
       if(rows.length){
         var head=rows[0],body=rows.slice(1);
         var thead='<tr>'+head.map(function(c){return'<th>'+inline(c)+'</th>';}).join('')+'</tr>';
